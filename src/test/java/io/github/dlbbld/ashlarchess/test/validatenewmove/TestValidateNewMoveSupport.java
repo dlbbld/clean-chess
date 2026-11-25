@@ -28,6 +28,19 @@ public final class TestValidateNewMoveSupport {
     assertTrue(isException);
   }
 
+  static void checkMessage(String fen, MoveSpecification move, String expectedMessage) {
+    final Board board = Board.fromFenStrict(fen);
+    boolean isException = false;
+    try {
+      board.move(move);
+    } catch (final InvalidMoveException e) {
+      isException = true;
+      assertEquals(expectedMessage, e.getMessage());
+    }
+
+    assertTrue(isException);
+  }
+
   static void check(String fen, MoveSpecification move, MoveCheck expectedMoveCheck) {
     final Board board = Board.fromFenStrict(fen);
     check(board, move, expectedMoveCheck);

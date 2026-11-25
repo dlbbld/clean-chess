@@ -194,8 +194,8 @@ final class ValidateNewMove {
 
   private static String kingSafetyMessage(KingSafetyCheck check) {
     return switch (check) {
-      case NON_KING_LEFT_IN_CHECK -> "it would leave the own king in check";
-      case NON_KING_EXPOSED_TO_CHECK -> "it would expose the own king to check";
+      case NON_KING_LEFT_IN_CHECK -> "it leaves the own king in check";
+      case NON_KING_EXPOSED_TO_CHECK -> "it exposes the own king to check";
       case SUCCESS -> throw new ProgrammingMistakeException("SUCCESS has no message");
     };
   }

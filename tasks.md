@@ -11,6 +11,18 @@ Live planning only: current release work, backlog, and obsolete decisions. Shipp
 
 ---
 
+## Next release - planned, not scheduled
+
+Small changes collected on branch `maintenance`. None of them warrants a release on its own.
+
+- **King-safety reasons state what the move does.** `Board.move` reports "it leaves the own king in check" and
+  "it exposes the own king to check" in `InvalidMoveException`, in place of "it would leave ..." and "it would
+  expose ...". A consumer that shows the reason for a move already played on a board, such as otb-chess, then needs
+  no restatement of its own. The SAN validation messages keep their conditional wording: a SAN move is presented,
+  not played. ✅ DONE on the branch.
+
+---
+
 ## 22.2.0 - Sound endgame verdicts and reliable notation
 
 Published 2026-11-18 on Maven Central; see [CHANGELOG.md](CHANGELOG.md) and the

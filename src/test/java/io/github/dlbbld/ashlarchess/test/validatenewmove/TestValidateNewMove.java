@@ -178,6 +178,22 @@ class TestValidateNewMove {
         MoveCheck.ALL_BUT_KING_KING_EXPOSED_TO_CHECK);
   }
 
+  // The king-safety reasons state what the move does, so a caller can show them for a move that was played.
+
+  @SuppressWarnings("static-method")
+  @Test
+  void testAllButKingKingLeftInCheckMessage() {
+    TestValidateNewMoveSupport.checkMessage("4r2k/8/8/8/2N5/8/8/4K3 w - - 0 1", new MoveSpecification(C4, D6),
+        "it leaves the own king in check");
+  }
+
+  @SuppressWarnings("static-method")
+  @Test
+  void testAllButKingKingExposedToCheckMessage() {
+    TestValidateNewMoveSupport.checkMessage("4r2k/8/8/8/8/8/4N3/4K3 w - - 0 1", new MoveSpecification(E2, C3),
+        "it exposes the own king to check");
+  }
+
   // --- KING_CASTLING_* (one representative per family - comprehensive coverage in TestValidateNewMoveCastling) ---
 
   @SuppressWarnings("static-method")
